@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚑 小小急救英雄 - 紧急救援知识大冒险</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+
+        :root {
+            --pink: #FF6B9D;
+            --pink-light: #FFB3D0;
+            --blue: #4ECDC4;
+            --blue-light: #A8E6CF;
+            --yellow: #FFE66D;
+            --yellow-light: #FFF3B0;
+            --orange: #FF8A5C;
+            --purple: #C084FC;
+            --purple-light: #E0C3FC;
+            --green: #6BCB77;
+            --red: #FF6B6B;
+            --white: #FFFFFF;
+            --bg: #FFF5F9;
+            --text: #4A4A4A;
+            --shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'ZCOOL KuaiLe', cursive, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ====== 浮动装饰 ====== */
+        .floating-decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatAround 15s ease-in-out infinite;
+            opacity: 0.3;
+        }
+
+        .float-item:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; animation-duration: 12s; }
+        .float-item:nth-child(2) { top: 20%; right: 8%; animation-delay: 2s; animation-duration: 18s; }
+        .float-item:nth-child(3) { top: 50%; left: 3%; animation-delay: 4s; animation-duration: 14s; }
+        .float-item:nth-child(4) { top: 70%; right: 5%; animation-delay: 1s; animation-duration: 16s; }
+        .float-item:nth-child(5) { top: 85%; left: 10%; animation-delay: 3s; animation-duration: 20s; }
+        .float-item:nth-child(6) { top: 40%; right: 12%; animation-delay: 5s; animation-duration: 13s; }
+
+        @keyframes floatAround {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-3deg); }
+            75% { transform: translateY(-25px) rotate(3deg); }
+        }
+
+        /* ====== 导航栏 ====== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(255, 107, 157, 0.15);
+        }
+
+        .navbar .logo {
+            font-size: 1.4rem;
+            color: var(--pink);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .navbar .nav-links a:hover,
+        .navbar .nav-links a.active {
+            background: var(--pink);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* ====== 主内容区 ====== */
+        .main-content {
+            position: relative;
+            z-index: 1;
+            padding-top: 70px;
+        }
+
+        .section {
+            display: none;
+            padding: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ====== 首页 Hero ====== */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, var(--pink), var(--purple), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            animation: bounceTitle 2s ease-in-out infinite;
+        }
+
+        @keyframes bounceTitle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .hero-mascot {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+            animation: mascotBounce 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .hero-mascot::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 15px;
+            background: radial-gradient(ellipse, rgba(0,0,0,0.1), transparent);
+            border-radius: 50%;
+        }
+
+        @keyframes mascotBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-pink { background: linear-gradient(135deg, var(--pink), #FF8FB1); color: white; }
+        .btn-blue { background: linear-gradient(135deg, var(--blue), #7EDDD6); color: white; }
+        .btn-yellow { background: linear-gradient(135deg, var(--yellow), #FFD93D); color: var(--text); }
+        .btn-purple { background: linear-gradient(135deg, var(--purple), #D4A5FF); color: white; }
+        .btn-green { background: linear-gradient(135deg, var(--green), #8FE39B); color: white; }
+        .btn-orange { background: linear-gradient(135deg, var(--orange), #FFB088); color: white; }
+
+        /* ====== 场景卡片 ====== */
+        .scene-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .scene-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scene-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .scene-card:nth-child(1)::before { background: linear-gradient(90deg, var(--red), var(--orange)); }
+        .scene-card:nth-child(2)::before { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
+        .scene-card:nth-child(3)::before { background: linear-gradient(90deg, var(--blue), var(--green)); }
+        .scene-card:nth-child(4)::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+        .scene-card:nth-child(5)::before { background: linear-gradient(90deg, var(--green), var(--blue)); }
+        .scene-card:nth-child(6)::before { background: linear-gradient(90deg, var(--pink), var(--red)); }
+
+        .scene-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.25);
+        }
+
+        .scene-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            display: block;
+            animation: iconWiggle 2s ease-in-out infinite;
+        }
+
+        .scene-card:nth-child(1) .icon { animation-delay: 0s; }
+        .scene-card:nth-child(2) .icon { animation-delay: 0.3s; }
+        .scene-card:nth-child(3) .icon { animation-delay: 0.6s; }
+        .scene-card:nth-child(4) .icon { animation-delay: 0.9s; }
+        .scene-card:nth-child(5) .icon { animation-delay: 1.2s; }
+        .scene-card:nth-child(6) .icon { animation-delay: 1.5s; }
+
+        @keyframes iconWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+
+        .scene-card h3 {
+            font-size: 1.2rem;
+            color: var(--pink);
+            margin-bottom: 8px;
+        }
+
+        .scene-card p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        /* ====== 知识学习区 ====== */
+        .knowledge-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .knowledge-header h2 {
+            font-size: 2rem;
+            color: var(--pink);
+            margin-bottom: 10px;
+        }
+
+        .knowledge-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .knowledge-tab {
+            padding: 10px 20px;
+            border: 2px solid var(--pink-light);
+            border-radius: 25px;
+            background: white;
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text);
+        }
+
+        .knowledge-tab.active,
+        .knowledge-tab:hover {
+            background: var(--pink);
+            color: white;
+            border-color: var(--pink);
+            transform: scale(1.05);
+        }
+
+        .knowledge-content {
+            display: none;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .knowledge-content.active {
+            display: block;
+        }
+
+        .knowledge-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .knowledge-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.05), transparent);
+            border-radius: 50%;
+        }
+
+        .knowledge-card .kc-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .knowledge-card .kc-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .knowledge-card .kc-title {
+            font-size: 1.4rem;
+            color: var(--pink);
+        }
+
+        .knowledge-card .kc-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .knowledge-card .kc-steps li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #FFF5F9, #FFF0F5);
+            border-radius: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 1rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .knowledge-card .kc-steps li:hover {
+            transform: translateX(5px);
+            background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
+        }
+
+        .knowledge-card .kc-steps .step-num {
+            width: 30px;
+            height: 30px;
+            background: var(--pink);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .knowledge-card .kc-warning {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            border-radius: 15px;
+            border-left: 4px solid var(--orange);
+            font-size: 0.95rem;
+        }
+
+        .knowledge-card .kc-warning strong {
+            color: var(--orange);
+        }
+
+        /* ====== 互动问答区 ====== */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .quiz-header h2 {
+            font-size: 2rem;
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 12px;
+            background: #F0F0F0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--green));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #888;
+            white-space: nowrap;
+        }
+
+        .quiz-score {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--pink);
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(78, 205, 196, 0.2);
+            text-align: center;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .quiz-scene {
+            font-size: 3.5rem;
+            margin: 15px 0;
+            display: block;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quiz-option {
+            padding: 15px 20px;
+            border: 3px solid #F0F0F0;
+            border-radius: 18px;
+            background: white;
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--blue);
+            background: #F0FFFE;
+            transform: scale(1.03);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--green);
+            background: #E8F8E8;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .quiz-option.wrong {
+            border-color: var(--red);
+            background: #FFE8E8;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 15px;
+            font-size: 1rem;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: fadeInUp 0.3s ease; }
+        .quiz-feedback.correct-fb { background: #E8F8E8; color: #2D7A2D; }
+        .quiz-feedback.wrong-fb { background: #FFE8E8; color: #C0392B; }
+
+        .quiz-next-btn {
+            margin-top: 18px;
+            display: none;
+        }
+
+        .quiz-next-btn.show { display: inline-block; }
+
+        /* ====== 问答结果 ====== */
+        .quiz-result {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .result-emoji {
+            font-size: 5rem;
+            margin-bottom: 15px;
+            animation: mascotBounce 2s ease-in-out infinite;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            color: var(--pink);
+            margin-bottom: 10px;
+        }
+
+        .result-score {
+            font-size: 1.3rem;
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .result-stars {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+        }
+
+        .result-message {
+            font-size: 1.1rem;
+            color: #888;
+            max-width: 500px;
+            margin: 0 auto 25px;
+            line-height: 1.8;
+        }
+
+        /* ====== 场景模拟区 ====== */
+        .sim-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .sim-header h2 {
+            font-size: 2rem;
+            color: var(--purple);
+            margin-bottom: 8px;
+        }
+
+        .sim-scenario {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(192, 132, 252, 0.2);
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .sim-scene-display {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #F5F0FF, #FFF0F5);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sim-scene-emoji {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .sim-scene-text {
+            font-size: 1.2rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .sim-dialog {
+            background: #F8F9FA;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sim-dialog-title {
+            font-size: 1.1rem;
+            color: var(--purple);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sim-dialog-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .sim-message {
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 85%;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .sim-message.ai {
+            background: linear-gradient(135deg, var(--purple-light), #F0E0FF);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .sim-message.user {
+            background: linear-gradient(135deg, var(--pink-light), #FFD6E8);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .sim-choices {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .sim-choice {
+            padding: 14px 20px;
+            border: 2px solid var(--purple-light);
+            border-radius: 15px;
+            background: white;
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sim-choice:hover {
+            border-color: var(--purple);
+            background: #FAF0FF;
+            transform: translateX(5px);
+        }
+
+        .sim-choice .choice-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .sim-choice.correct-choice {
+            border-color: var(--green);
+            background: #E8F8E8;
+        }
+
+        .sim-choice.wrong-choice {
+            border-color: var(--red);
+            background: #FFE8E8;
+        }
+
+        .sim-result {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .sim-result.show { display: block; animation: fadeInUp 0.4s ease; }
+
+        .sim-result-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .sim-result-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        /* ====== 急救小贴士 ====== */
+        .tips-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .tips-header h2 {
+            font-size: 2rem;
+            color: var(--orange);
+            margin-bottom: 8px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(255, 138, 92, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 138, 92, 0.25);
+        }
+
+        .tip-card .tip-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .tip-card:nth-child(1) .tip-badge { background: var(--red); }
+        .tip-card:nth-child(2) .tip-badge { background: var(--orange); }
+        .tip-card:nth-child(3) .tip-badge { background: var(--blue); }
+        .tip-card:nth-child(4) .tip-badge { background: var(--green); }
+        .tip-card:nth-child(5) .tip-badge { background: var(--purple); }
+        .tip-card:nth-child(6) .tip-badge { background: var(--pink); }
+
+        .tip-card .tip-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .tip-card h3 {
+            font-size: 1.15rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .tip-card p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .tip-card .tip-phone {
+            margin-top: 12px;
+            padding: 10px;
+            background: linear-gradient(135deg, #FFE8E8, #FFF0F0);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        /* ====== 成就徽章区 ====== */
+        .achievement-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .achievement-header h2 {
+            font-size: 2rem;
+            color: var(--yellow);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 8px;
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .achievement-badge {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(255, 230, 109, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .achievement-badge:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 10px 30px rgba(255, 230, 109, 0.35);
+        }
+
+        .achievement-badge.locked {
+            opacity: 0.4;
+            filter: grayscale(1);
+        }
+
+        .achievement-badge .badge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .achievement-badge .badge-name {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .achievement-badge .badge-desc {
+            font-size: 0.75rem;
+            color: #AAA;
+            margin-top: 4px;
+        }
+
+        /* ====== 页脚 ====== */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #BBB;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+
+        .footer .footer-icons {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+        }
+
+        /* ====== 响应式 ====== */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-mascot { width: 140px; height: 140px; font-size: 3.5rem; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .navbar .nav-links { gap: 5px; }
+            .navbar .nav-links a { padding: 6px 12px; font-size: 0.8rem; }
+            .scene-cards { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 1.6rem; }
+            .navbar .nav-links { display: none; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+        }
+
+        /* ====== 彩虹分隔线 ====== */
+        .rainbow-divider {
+            height: 4px;
+            background: linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--blue), var(--purple), var(--pink));
+            border-radius: 2px;
+            margin: 30px auto;
+            max-width: 300px;
+        }
+
+        /* ====== 知识小贴士滚动 ====== */
+        .scroll-tip {
+            background: linear-gradient(135deg, var(--yellow-light), #FFF8DC);
+            border-radius: 15px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text);
+            border: 2px dashed var(--yellow);
+            animation: tipGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes tipGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 230, 109, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(255, 230, 109, 0.5); }
+        }
+
+        /* ====== 紧急电话卡片 ====== */
+        .emergency-phones {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .phone-card {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .phone-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .phone-card .phone-icon {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .phone-card .phone-num {
+            font-size: 1.3rem;
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        .phone-card .phone-label {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* ====== 模拟选择结果 ====== */
+        .sim-complete {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .sim-complete-emoji {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .sim-complete h3 {
+            font-size: 1.5rem;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .sim-complete p {
+            font-size: 1rem;
+            color: #888;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 浮动装饰 -->
+<div class="floating-decorations">
+    <div class="float-item">🚑</div>
+    <div class="float-item">❤️</div>
+    <div class="float-item">⭐</div>
+    <div class="float-item">🩹</div>
+    <div class="float-item">🌈</div>
+    <div class="float-item">🛡️</div>
+</div>
+
+<!-- 导航栏 -->
+<nav class="navbar">
+    <a href="#" class="logo" onclick="showSection('home')">
+        🚑 小小急救英雄
+    </a>
+    <ul class="nav-links">
+        <li><a href="#" class="active" data-section="home" onclick="showSection('home')">🏠 首页</a></li>
+        <li><a href="#" data-section="knowledge" onclick="showSection('knowledge')">📚 学知识</a></li>
+        <li><a href="#" data-section="quiz" onclick="showSection('quiz')">🎮 答题闯关</a></li>
+        <li><a href="#" data-section="simulate" onclick="showSection('simulate')">🎬 场景模拟</a></li>
+        <li><a href="#" data-section="tips" onclick="showSection('tips')">💡 小贴士</a></li>
+        <li><a href="#" data-section="achievement" onclick="showSection('achievement')">🏆 成就</a></li>
+    </ul>
+</nav>
+
+<!-- 主内容 -->
+<div class="main-content">
+
+    <!-- ====== 首页 ====== -->
+    <div class="section active" id="section-home">
+        <div class="hero">
+            <div class="hero-mascot">🦸</div>
+            <h1 class="hero-title">小小急救英雄</h1>
+            <p class="hero-subtitle">✨ 紧急救援知识大冒险 · 成为最棒的小英雄！✨</p>
+
+            <div class="emergency-phones">
+                <div class="phone-card">
+                    <span class="phone-icon">🚒</span>
+                    <div class="phone-num">119</div>
+                    <div class="phone-label">火警电话</div>
+                </div>
+                <div class="phone-card">
+                    <span class="phone-icon">🚓</span>
+                    <div class="phone-num">110</div>
+                    <div class="phone-label">报警电话</div>
+                </div>
+                <div class="phone-card">
+                    <span class="phone-icon">🚑</span>
+                    <div class="phone-num">120</div>
+                    <div class="phone-label">急救电话</div>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <button class="btn btn-pink" onclick="showSection('knowledge')">📚 开始学习</button>
+                <button class="btn btn-blue" onclick="showSection('quiz')">🎮 答题闯关</button>
+                <button class="btn btn-purple" onclick="showSection('simulate')">🎬 场景模拟</button>
+            </div>
+        </div>
+
+        <div class="rainbow-divider"></div>
+
+        <h2 style="text-align:center; font-size:1.5rem; color:var(--pink); margin-bottom:20px;">🌟 六大紧急救援场景 🌟</h2>
+
+        <div class="scene-cards">
+            <div class="scene-card" onclick="showSection('knowledge'); switchKnowledgeTab(0);">
+                <span class="icon">🤕</span>
+                <h3>校园意外伤害</h3>
+                <p>擦伤、扭伤、碰撞……学会正确处理校园小意外！</p>
+            </div>
+            <div class="scene-card" onclick="showSection('knowledge'); switchKnowledgeTab(1);">
+                <span class="icon">🔥</span>
+                <h3>烫伤处理</h3>
+                <p>被热水或热汤烫到了？记住"冲脱泡盖送"五步法！</p>
+            </div>
+            <div class="scene-card" onclick="showSection('knowledge'); switchKnowledgeTab(2);">
+                <span class="icon">😮‍💨</span>
+                <h3>异物卡喉</h3>
+                <p>吃东西卡住了怎么办？海姆立克急救法来帮忙！</p>
+            </div>
+            <div class="scene-card" onclick="showSection('knowledge'); switchKnowledgeTab(3);">
+                <span class="icon">☀️</span>
+                <h3>中暑急救</h3>
+                <p>夏天太热头晕了？学会快速降温自救方法！</p>
+            </div>
+            <div class="scene-card" onclick="showSection('knowledge'); switchKnowledgeTab(4);">
+                <span class="icon">🏊</span>
+                <h3>溺水救援</h3>
+                <p>有人落水了？记住：先呼救，不盲目下水！</p>
+            </div>
+            <div class="scene-card" onclick="showSection('knowledge'); switchKnowledgeTab(5);">
+                <span class="icon">🐕</span>
+                <h3>动物咬伤</h3>
+                <p>被小猫小狗咬了？冲洗伤口+打疫苗很重要！</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== 知识学习 ====== -->
+    <div class="section" id="section-knowledge">
+        <div class="knowledge-header">
+            <h2>📚 紧急救援知识课堂</h2>
+            <p style="color:#888; font-size:1rem;">点击下方标签，学习不同场景的急救知识吧！</p>
+        </div>
+
+        <div class="knowledge-tabs">
+            <button class="knowledge-tab active" onclick="switchKnowledgeTab(0)">🤕 意外伤害</button>
+            <button class="knowledge-tab" onclick="switchKnowledgeTab(1)">🔥 烫伤</button>
+            <button class="knowledge-tab" onclick="switchKnowledgeTab(2)">😮‍💨 异物卡喉</button>
+            <button class="knowledge-tab" onclick="switchKnowledgeTab(3)">☀️ 中暑</button>
+            <button class="knowledge-tab" onclick="switchKnowledgeTab(4)">🏊 溺水</button>
+            <button class="knowledge-tab" onclick="switchKnowledgeTab(5)">🐕 动物咬伤</button>
+        </div>
+
+        <!-- 意外伤害 -->
+        <div class="knowledge-content active" id="kc-0">
+            <div class="knowledge-card">
+                <div class="kc-header">
+                    <span class="kc-icon">🤕</span>
+                    <h3 class="kc-title">校园意外伤害处理</h3>
+                </div>
+                <div class="scroll-tip">💡 小贴士：受伤后不要慌，先判断伤情再处理！</div>
+                <ul class="kc-steps">
+                    <li><span class="step-num">1</span><span><b>保持冷静</b>：受伤后先不要哭，深呼吸，让自己冷静下来。</span></li>
+                    <li><span class="step-num">2</span><span><b>寻求帮助</b>：马上告诉老师或身边的大人，不要自己一个人处理。</span></li>
+                    <li><span class="step-num">3</span><span><b>小擦伤处理</b>：用清水冲洗伤口，涂上碘伏消毒，再贴上创可贴。</span></li>
+                    <li><span class="step-num">4</span><span><b>扭伤处理</b>：不要揉搓受伤部位！先冷敷（用冰袋或冷水毛巾），然后抬高受伤的胳膊或腿。</span></li>
+                    <li><span class="step-num">5</span><span><b>鼻出血处理</b>：坐直身体，头微微向前倾（不要后仰！），用手指捏住鼻翼两侧10分钟。</span></li>
+                    <li><span class="step-num">6</span><span><b>严重情况</b>：如果伤口很深、出血不止或骨折，立即拨打120，不要随意搬动伤者。</span></li>
+                </ul>
+                <div class="kc-warning">
+                    ⚠️ <strong>注意：</strong>千万不要在伤口上撒泥土、面粉等东西！也不要用脏手触摸伤口，这样容易感染哦！
+                </div>
+            </div>
+        </div>
+
+        <!-- 烫伤 -->
+        <div class="knowledge-content" id="kc-1">
+            <div class="knowledge-card">
+                <div class="kc-header">
+                    <span class="kc-icon">🔥</span>
+                    <h3 class="kc-title">烫伤急救五步法</h3>
+                </div>
+                <div class="scroll-tip">💡 小贴士：记住口诀"冲、脱、泡、盖、送"，关键时刻能救命！</div>
+                <ul class="kc-steps">
+                    <li><span class="step-num">冲</span><span><b>冲冷水</b>：马上用流动的冷水冲洗烫伤部位15~20分钟，降低皮肤温度。</span></li>
+                    <li><span class="step-num">脱</span><span><b>脱衣物</b>：在冷水中小心脱掉烫伤部位的衣物，如果粘住了不要硬扯！</span></li>
+                    <li><span class="step-num">泡</span><span><b>泡冷水</b>：如果还是很痛，可以在冷水中再泡10~30分钟。</span></li>
+                    <li><span class="step-num">盖</span><span><b>盖伤口</b>：用干净的纱布或棉布轻轻覆盖伤口，保护受伤部位。</span></li>
+                    <li><span class="step-num">送</span><span><b>送医院</b>：尽快送到医院，让医生处理。大面积烫伤要立刻拨打120！</span></li>
+                </ul>
+                <div class="kc-warning">
+                    ⚠️ <strong>绝对不能做：</strong>不要涂牙膏、酱油、猪油等东西在烫伤处！不要挑破水泡！这些"偏方"会让伤情更严重！
+                </div>
+            </div>
+        </div>
+
+        <!-- 异物卡喉 -->
+        <div class="knowledge-content" id="kc-2">
+            <div class="knowledge-card">
+                <div class="kc-header">
+                    <span class="kc-icon">😮‍💨</span>
+                    <h3 class="kc-title">异物卡喉急救法</h3>
+                </div>
+                <div class="scroll-tip">💡 小贴士：吃东西时要细嚼慢咽，不要说笑打闹哦！</div>
+                <ul class="kc-steps">
+                    <li><span class="step-num">1</span><span><b>判断情况</b>：如果对方双手抓脖子、说不出话、脸发紫，说明可能卡喉了！</span></li>
+                    <li><span class="step-num">2</span><span><b>鼓励咳嗽</b>：如果还能咳嗽，鼓励他用力咳嗽，把异物咳出来。</span></li>
+                    <li><span class="step-num">3</span><span><b>海姆立克急救法（自救）</b>：一手握拳放在肚脐上方，另一手包住拳头，用力向内向上按压，反复做直到异物排出。</span></li>
+                    <li><span class="step-num">4</span><span><b>海姆立克急救法（救人）</b>：站在对方身后，双手环抱腰部，一手握拳放在肚脐上方，另一手包住拳头，用力向内向上快速按压。</span></li>
+                    <li><span class="step-num">5</span><span><b>立即求救</b>：如果无法排出异物，马上拨打120！</span></li>
+                </ul>
+                <div class="kc-warning">
+                    ⚠️ <strong>注意：</strong>不要用手指盲目去掏喉咙！可能把异物推得更深。1岁以下婴儿不能用海姆立克法，要拍背+压胸！
+                </div>
+            </div>
+        </div>
+
+        <!-- 中暑 -->
+        <div class="knowledge-content" id="kc-3">
+            <div class="knowledge-card">
+                <div class="kc-header">
+                    <span class="kc-icon">☀️</span>
+                    <h3 class="kc-title">中暑急救方法</h3>
+                </div>
+                <div class="scroll-tip">💡 小贴士：夏天出门记得戴帽子、喝水、避开中午最热的时候！</div>
+                <ul class="kc-steps">
+                    <li><span class="step-num">1</span><span><b>转移到阴凉处</b>：马上把中暑的人扶到阴凉、通风的地方，让他坐下或躺下。</span></li>
+                    <li><span class="step-num">2</span><span><b>解开衣物</b>：松开衣领、领带、皮带，让身体散热更快。</span></li>
+                    <li><span class="step-num">3</span><span><b>物理降温</b>：用湿毛巾敷在额头、脖子、腋下，或者扇风帮助降温。</span></li>
+                    <li><span class="step-num">4</span><span><b>补充水分</b>：少量多次喝温水或淡盐水，不要一次喝太多，也不要喝冰水！</span></li>
+                    <li><span class="step-num">5</span><span><b>严重中暑</b>：如果人昏迷、抽搐或体温超过40°C，立刻拨打120！</span></li>
+                </ul>
+                <div class="kc-warning">
+                    ⚠️ <strong>预防中暑：</strong>多喝水、戴遮阳帽、避免在烈日下长时间活动。运动后不要马上喝冰水，容易肚子疼！
+                </div>
+            </div>
+        </div>
+
+        <!-- 溺水 -->
+        <div class="knowledge-content" id="kc-4">
+            <div class="knowledge-card">
+                <div class="kc-header">
+                    <span class="kc-icon">🏊</span>
+                    <h3 class="kc-title">溺水救援知识</h3>
+                </div>
+                <div class="scroll-tip">💡 小贴士：不私自下水游泳！游泳要去有救生员的正规泳池！</div>
+                <ul class="kc-steps">
+                    <li><span class="step-num">1</span><span><b>大声呼救</b>：发现有人溺水，第一时间大声喊"救命"，叫大人来帮忙！</span></li>
+                    <li><span class="step-num">2</span><span><b>拨打110/120</b>：赶紧打电话报警和叫救护车。</span></li>
+                    <li><span class="step-num">3</span><span><b>寻找漂浮物</b>：把救生圈、木板、空塑料瓶、绳子等扔给溺水者，帮他浮起来。</span></li>
+                    <li><span class="step-num">4</span><span><b>不要盲目下水</b>：小学生绝对不能自己跳下水救人！大人没来之前，在岸上帮忙就好。</span></li>
+                    <li><span class="step-num">5</span><span><b>上岸后急救</b>：把溺水者救上岸后，清理口腔异物，如果没呼吸了，大人可以做心肺复苏，同时等120来。</span></li>
+                </ul>
+                <div class="kc-warning">
+                    ⚠️ <strong>重要：</strong>手拉手救人是非常危险的！一旦有人力气不够，可能所有人都被拉下水！一定要找大人帮忙！
+                </div>
+            </div>
+        </div>
+
+        <!-- 动物咬伤 -->
+        <div class="knowledge-content" id="kc-5">
+            <div class="knowledge-card">
+                <div class="kc-header">
+                    <span class="kc-icon">🐕</span>
+                    <h3 class="kc-title">动物咬伤处理</h3>
+                </div>
+                <div class="scroll-tip">💡 小贴士：遇到不认识的动物不要靠近，不要去挑逗它们！</div>
+                <ul class="kc-steps">
+                    <li><span class="step-num">1</span><span><b>远离动物</b>：被咬后先远离动物，避免再次被攻击。不要跑，慢慢后退。</span></li>
+                    <li><span class="step-num">2</span><span><b>冲洗伤口</b>：立刻用肥皂水和流动清水交替冲洗伤口至少15分钟！这一步非常重要！</span></li>
+                    <li><span class="step-num">3</span><span><b>消毒伤口</b>：用碘伏或酒精消毒伤口周围皮肤。</span></li>
+                    <li><span class="step-num">4</span><span><b>不要包扎</b>：伤口不要缝合或包扎太紧，让伤口敞开更好。</span></li>
+                    <li><span class="step-num">5</span><span><b>打狂犬疫苗</b>：尽快（最好24小时内）去医院或疾控中心打狂犬疫苗！</span></li>
+                </ul>
+                <div class="kc-warning">
+                    ⚠️ <strong>特别提醒：</strong>被任何动物（猫、狗、蝙蝠、老鼠等）咬伤或抓伤后，都要认真冲洗伤口并打疫苗！狂犬病一旦发作，死亡率几乎100%！
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== 答题闯关 ====== -->
+    <div class="section" id="section-quiz">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h2>🎮 知识大闯关</h2>
+                <p style="color:#888;">答对题目，成为急救小达人！每题10分，满分100分！</p>
+            </div>
+
+            <div class="quiz-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quiz-progress-fill"></div>
+                </div>
+                <span class="progress-text" id="quiz-progress-text">0 / 10</span>
+            </div>
+
+            <div class="quiz-score">⭐ 当前得分：<span id="quiz-score">0</span> 分</div>
+
+            <div class="quiz-card" id="quiz-card">
+                <!-- 题目动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== 场景模拟 ====== -->
+    <div class="section" id="section-simulate">
+        <div class="sim-header">
+            <h2>🎬 紧急场景模拟</h2>
+            <p style="color:#888;">选择正确的做法，帮助小伙伴脱离危险！</p>
+        </div>
+
+        <div class="sim-scenario" id="sim-scenario">
+            <!-- 场景动态生成 -->
+        </div>
+    </div>
+
+    <!-- ====== 急救小贴士 ====== -->
+    <div class="section" id="section-tips">
+        <div class="tips-header">
+            <h2>💡 急救小贴士</h2>
+            <p style="color:#888;">这些小知识，关键时刻能保护你和你身边的人！</p>
+        </div>
+
+        <div class="tips-grid">
+            <div class="tip-card">
+                <span class="tip-badge">必记</span>
+                <span class="tip-emoji">📞</span>
+                <h3>紧急电话要记牢</h3>
+                <p>119火警、110报警、120急救，这三个电话号码一定要背下来！打电话时要说清楚地点和发生了什么事。</p>
+                <div class="tip-phone">🚒 119 &nbsp; 🚓 110 &nbsp; 🚑 120</div>
+            </div>
+            <div class="tip-card">
+                <span class="tip-badge">习惯</span>
+                <span class="tip-emoji">🧼</span>
+                <h3>勤洗手保健康</h3>
+                <p>饭前便后要洗手，用肥皂搓20秒以上。干净的双手能远离很多疾病！</p>
+            </div>
+            <div class="tip-card">
+                <span class="tip-badge">安全</span>
+                <span class="tip-emoji">🚫</span>
+                <h3>危险地方不要去</h3>
+                <p>建筑工地、河边湖边、高压电附近……这些危险区域千万不要去玩耍！</p>
+            </div>
+            <div class="tip-card">
+                <span class="tip-badge">饮食</span>
+                <span class="tip-emoji">🥗</span>
+                <h3>吃东西要细嚼慢咽</h3>
+                <p>不要一边吃一边跑跳说笑。果冻、整颗葡萄、坚果等容易卡喉的食物要小心吃！</p>
+            </div>
+            <div class="tip-card">
+                <span class="tip-badge">出行</span>
+                <span class="tip-emoji">🚸</span>
+                <h3>交通安全记心间</h3>
+                <p>过马路走斑马线，红灯停绿灯行。不在马路上追逐打闹，坐车要系安全带！</p>
+            </div>
+            <div class="tip-card">
+                <span class="tip-badge">防火</span>
+                <span class="tip-emoji">🔥</span>
+                <h3>远离火源和电源</h3>
+                <p>不玩火柴、打火机，不碰插座和电线。发现火灾立即逃生并拨打119！</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== 成就徽章 ====== -->
+    <div class="section" id="section-achievement">
+        <div class="achievement-header">
+            <h2>🏆 我的成就徽章</h2>
+            <p style="color:#888;">完成学习任务，收集所有徽章吧！</p>
+        </div>
+
+        <div class="achievement-grid" id="achievement-grid">
+            <div class="achievement-badge" id="badge-learn">
+                <span class="badge-icon">📖</span>
+                <div class="badge-name">知识小达人</div>
+                <div class="badge-desc">学习全部6个场景知识</div>
+            </div>
+            <div class="achievement-badge" id="badge-quiz80">
+                <span class="badge-icon">🧠</span>
+                <div class="badge-name">答题高手</div>
+                <div class="badge-desc">答题闯关获得80分以上</div>
+            </div>
+            <div class="achievement-badge" id="badge-quiz100">
+                <span class="badge-icon">👑</span>
+                <div class="badge-name">满分学霸</div>
+                <div class="badge-desc">答题闯关获得满分</div>
+            </div>
+            <div class="achievement-badge" id="badge-sim">
+                <span class="badge-icon">🎬</span>
+                <div class="badge-name">模拟达人</div>
+                <div class="badge-desc">完成全部场景模拟</div>
+            </div>
+            <div class="achievement-badge" id="badge-hero">
+                <span class="badge-icon">🦸</span>
+                <div class="badge-name">急救小英雄</div>
+                <div class="badge-desc">收集全部4个徽章</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="footer-icons">🚑 ❤️ ⭐ 🛡️ 🌈</div>
+        <p>🦸 小小急救英雄 - 紧急救援知识互动学习平台</p>
+        <p>全国青少年安全与应急科普创新大赛 · 参赛作品</p>
+        <p style="margin-top:5px;">本作品仅供科普学习使用，紧急情况请拨打120</p>
+    </div>
+</div>
+
+<script>
+// ====== 导航切换 ======
+function showSection(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navLink = document.querySelector(`.nav-links a[data-section="${name}"]`);
+    if (navLink) navLink.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // 初始化各模块
+    if (name === 'quiz' && !quizInitialized) initQuiz();
+    if (name === 'simulate' && !simInitialized) initSimulation();
+    if (name === 'achievement') updateAchievements();
+}
+
+// ====== 知识标签切换 ======
+let learnedTopics = new Set();
+function switchKnowledgeTab(index) {
+    document.querySelectorAll('.knowledge-tab').forEach((t, i) => {
+        t.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.knowledge-content').forEach((c, i) => {
+        c.classList.toggle('active', i === index);
+    });
+    learnedTopics.add(index);
+    checkLearnBadge();
+}
+
+function checkLearnBadge() {
+    if (learnedTopics.size >= 6) {
+        unlockBadge('badge-learn');
+    }
+}
+
+// ====== 答题闯关 ======
+let quizInitialized = false;
+let quizData = [
+    {
+        question: "同学在操场跑步时摔倒了，膝盖擦破了皮，你应该怎么做？",
+        scene: "🏃‍♂️",
+        options: [
+            "A. 用清水冲洗伤口，涂碘伏消毒",
+            "B. 用手去摸伤口看看严不严重",
+            "C. 在伤口上撒点泥土止血",
+            "D. 不理他，继续跑步"
+        ],
+        answer: 0,
+        explanation: "正确！先用清水冲洗伤口去除脏东西，再涂碘伏消毒，最后贴上创可贴。千万不要用脏手摸伤口或在伤口上撒泥土！"
+    },
+    {
+        question: "被热水烫到了手，第一件事应该做什么？",
+        scene: "🔥",
+        options: [
+            "A. 马上涂牙膏",
+            "B. 用流动的冷水冲洗15~20分钟",
+            "C. 用酱油涂抹烫伤处",
+            "D. 用力揉搓烫伤的地方"
+        ],
+        answer: 1,
+        explanation: "正确！烫伤后第一时间用流动冷水冲洗15~20分钟，这是最重要的一步！不要涂牙膏、酱油等东西，会加重伤情！"
+    },
+    {
+        question: "吃东西时不小心卡住了喉咙，说不出话，应该怎么做？",
+        scene: "😮‍💨",
+        options: [
+            "A. 拼命喝水想把东西冲下去",
+            "B. 用手指去掏喉咙",
+            "C. 用海姆立克急救法或大声呼救",
+            "D. 用力拍打自己的后背"
+        ],
+        answer: 2,
+        explanation: "正确！如果自己能做海姆立克急救法就做，做不了就赶紧示意周围的人帮忙或拨打120。不要喝水或用手指掏，可能让情况更糟！"
+    },
+    {
+        question: "夏天在操场上体育课，同学突然头晕、脸色发白，可能是中暑了，你该怎么做？",
+        scene: "☀️",
+        options: [
+            "A. 让他继续跑步出出汗就好了",
+            "B. 马上扶他到阴凉处，解开衣领，用湿毛巾降温",
+            "C. 给他喝一大瓶冰水",
+            "D. 让他躺在太阳底下休息"
+        ],
+        answer: 1,
+        explanation: "正确！中暑后要马上转移到阴凉通风处，解开衣物散热，用湿毛巾降温，少量多次喝温水。不要喝冰水，也不要继续暴晒！"
+    },
+    {
+        question: "发现有人掉进河里溺水了，你作为小学生应该怎么做？",
+        scene: "🏊",
+        options: [
+            "A. 马上跳下去救人",
+            "B. 和几个同学手拉手去救人",
+            "C. 大声呼救并拨打110/120，寻找救生圈等扔给溺水者",
+            "D. 站在旁边看热闹"
+        ],
+        answer: 2,
+        explanation: "正确！小学生绝对不能自己下水救人！手拉手救人也很危险！正确做法是大声呼救、打电话报警、寻找漂浮物扔给溺水者。"
+    },
+    {
+        question: "被邻居家的猫抓伤了一下，需要怎么处理？",
+        scene: "🐱",
+        options: [
+            "A. 没出血就不用管",
+            "B. 用嘴巴吸一吸伤口",
+            "C. 用肥皂水冲洗伤口15分钟，然后去医院打狂犬疫苗",
+            "D. 贴个创可贴就好了"
+        ],
+        answer: 2,
+        explanation: "正确！被动物抓伤或咬伤后，即使伤口很小，也要用肥皂水冲洗至少15分钟，然后尽快去医院打狂犬疫苗！"
+    },
+    {
+        question: "流鼻血了，正确的处理方法是？",
+        scene: "🤧",
+        options: [
+            "A. 头向后仰，让血流回去",
+            "B. 塞一团纸巾在鼻子里",
+            "C. 坐直身体，头微微前倾，捏住鼻翼两侧10分钟",
+            "D. 用力擤鼻涕把血擤出来"
+        ],
+        answer: 2,
+        explanation: "正确！流鼻血时要坐直，头微微向前倾，用手指捏住鼻子两侧柔软的地方（鼻翼），保持10分钟。不要后仰！后仰会让血流进喉咙。"
+    },
+    {
+        question: "遇到火灾时，正确的逃生做法是？",
+        scene: "🔥",
+        options: [
+            "A. 乘坐电梯快速下楼",
+            "B. 用湿毛巾捂住口鼻，弯腰低姿态沿墙壁逃生",
+            "C. 躲在衣柜里等消防员来",
+            "D. 回去拿贵重物品再走"
+        ],
+        answer: 1,
+        explanation: "正确！火灾时用湿毛巾捂住口鼻防烟，弯腰低姿态沿墙壁找安全出口。不能坐电梯，不能躲进密闭空间，更不能贪恋财物！"
+    },
+    {
+        question: "拨打120急救电话时，应该说清楚哪些信息？",
+        scene: "📞",
+        options: [
+            "A. 只说'快来救人'就挂电话",
+            "B. 说清楚地点、发生了什么事、伤者情况、联系电话",
+            "C. 等接线员问什么才说什么",
+            "D. 先打给爸爸妈妈再打120"
+        ],
+        answer: 1,
+        explanation: "正确！拨打120时要冷静地说清：①准确地址 ②发生了什么事 ③伤者有多少人、什么情况 ④你的姓名和联系电话。不要慌张挂电话！"
+    },
+    {
+        question: "以下哪种做法是正确的急救常识？",
+        scene: "✅",
+        options: [
+            "A. 受伤流血时用力揉搓伤口",
+            "B. 烫伤后挑破水泡再涂牙膏",
+            "C. 骨折时不要随意搬动伤者，等待专业人员",
+            "D. 被蛇咬后用嘴吸出毒血"
+        ],
+        answer: 2,
+        explanation: "正确！骨折后随意搬动可能造成二次伤害，要等专业人员来处理。其他选项都是错误的做法：揉搓伤口会加重出血，挑破水泡容易感染，用嘴吸毒血很危险！"
+    }
+];
+
+let currentQuiz = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function initQuiz() {
+    quizInitialized = true;
+    currentQuiz = 0;
+    quizScore = 0;
+    quizAnswered = false;
+    document.getElementById('quiz-score').textContent = '0';
+    showQuizQuestion();
+}
+
+function showQuizQuestion() {
+    if (currentQuiz >= quizData.length) {
+        showQuizResult();
+        return;
+    }
+
+    const q = quizData[currentQuiz];
+    const card = document.getElementById('quiz-card');
+
+    document.getElementById('quiz-progress-fill').style.width = (currentQuiz / quizData.length * 100) + '%';
+    document.getElementById('quiz-progress-text').textContent = `${currentQuiz} / ${quizData.length}`;
+
+    card.innerHTML = `
+        <div class="quiz-question">${q.question}</div>
+        <span class="quiz-scene">${q.scene}</span>
+        <div class="quiz-options">
+            ${q.options.map((opt, i) => `
+                <button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>
+            `).join('')}
+        </div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button class="btn btn-blue quiz-next-btn" id="quiz-next-btn" onclick="nextQuiz()">下一题 ➡️</button>
+    `;
+
+    quizAnswered = false;
+}
+
+function answerQuiz(selected) {
+    if (quizAnswered) return;
+    quizAnswered = true;
+
+    const q = quizData[currentQuiz];
+    const options = document.querySelectorAll('.quiz-option');
+    const feedback = document.getElementById('quiz-feedback');
+    const nextBtn = document.getElementById('quiz-next-btn');
+
+    options.forEach((opt, i) => {
+        if (i === q.answer) opt.classList.add('correct');
+        if (i === selected && i !== q.answer) opt.classList.add('wrong');
+        opt.style.pointerEvents = 'none';
+    });
+
+    if (selected === q.answer) {
+        quizScore += 10;
+        document.getElementById('quiz-score').textContent = quizScore;
+        feedback.className = 'quiz-feedback show correct-fb';
+        feedback.innerHTML = `🎉 太棒了，回答正确！<br>${q.explanation}`;
+    } else {
+        feedback.className = 'quiz-feedback show wrong-fb';
+        feedback.innerHTML = `😅 可惜，答错了！<br>${q.explanation}`;
+    }
+
+    nextBtn.classList.add('show');
+}
+
+function nextQuiz() {
+    currentQuiz++;
+    showQuizQuestion();
+}
+
+function showQuizResult() {
+    const card = document.getElementById('quiz-card');
+    document.getElementById('quiz-progress-fill').style.width = '100%';
+    document.getElementById('quiz-progress-text').textContent = `${quizData.length} / ${quizData.length}`;
+
+    let stars = '';
+    let emoji = '';
+    let title = '';
+    let message = '';
+
+    if (quizScore === 100) {
+        stars = '⭐⭐⭐⭐⭐';
+        emoji = '🏆';
+        title = '满分学霸！';
+        message = '你太厉害了！全部答对，是真正的急救小英雄！继续加油，把知识分享给身边的小伙伴吧！';
+        unlockBadge('badge-quiz100');
+    } else if (quizScore >= 80) {
+        stars = '⭐⭐⭐⭐';
+        emoji = '🎉';
+        title = '答题高手！';
+        message = '非常棒！你已经掌握了很多急救知识！再去看看错题，争取下次拿满分！';
+        unlockBadge('badge-quiz80');
+    } else if (quizScore >= 60) {
+        stars = '⭐⭐⭐';
+        emoji = '💪';
+        title = '继续加油！';
+        message = '还不错哦！去知识课堂再复习一下，下次一定能做得更好！';
+    } else {
+        stars = '⭐⭐';
+        emoji = '📚';
+        title = '需要多学习哦！';
+        message = '别灰心！先去知识课堂认真学习，然后再来挑战吧！相信你一定能成为急救小达人！';
+    }
+
+    card.innerHTML = `
+        <div class="quiz-result">
+            <div class="result-emoji">${emoji}</div>
+            <div class="result-title">${title}</div>
+            <div class="result-stars">${stars}</div>
+            <div class="result-score">你的得分：${quizScore} / 100 分</div>
+            <div class="result-message">${message}</div>
+            <button class="btn btn-pink" onclick="initQuiz()">🔄 重新挑战</button>
+            <button class="btn btn-blue" onclick="showSection('knowledge')" style="margin-left:10px;">📚 去学习</button>
+        </div>
+    `;
+}
+
+// ====== 场景模拟 ======
+let simInitialized = false;
+let simCurrent = 0;
+let simScore = 0;
+let simAnswered = false;
+
+const simData = [
+    {
+        title: "场景一：课间操时同学晕倒了",
+        emoji: "😵",
+        description: "课间操的时候，你发现旁边的小明突然脸色发白，摇摇晃晃，然后晕倒在地上……",
+        dialog: [
+            { role: 'ai', text: '🤖 小急救助手：小明晕倒了！你作为第一个发现的人，应该怎么做呢？' }
+        ],
+        choices: [
+            { text: "马上大声喊老师来帮忙，让其他同学去叫校医", icon: "🙋", correct: true },
+            { text: "使劲摇晃小明，想把他叫醒", icon: "🤷", correct: false },
+            { text: "围过去看热闹，拿出手机拍照", icon: "📱", correct: false },
+            { text: "把他扶起来让他继续做操", icon: "🏃", correct: false }
+        ],
+        correctResponse: "太棒了！发现同学晕倒，第一时间告诉老师和校医是最正确的做法！大人会知道怎么处理。在等待期间，可以让小明平躺，松开衣领，保持空气流通。",
+        wrongResponse: "这样做不太对哦！发现同学晕倒应该：①大声喊老师来帮忙 ②让同学去叫校医 ③让晕倒的同学平躺，松开衣领。不要摇晃他或让他继续活动！"
+    },
+    {
+        title: "场景二：午餐时被鱼刺卡住了",
+        emoji: "🐟",
+        description: "中午吃饭的时候，你不小心被一根鱼刺卡在了喉咙里，感觉很不舒服……",
+        dialog: [
+            { role: 'ai', text: '🤖 小急救助手：哎呀，被鱼刺卡住了！你应该怎么做呢？' }
+        ],
+        choices: [
+            { text: "大口吞饭团，想把鱼刺压下去", icon: "🍚", correct: false },
+            { text: "喝 lots of 醋，想把鱼刺软化", icon: "🍶", correct: false },
+            { text: "停止进食，告诉老师或家长，去医院让医生取出", icon: "🏥", correct: true },
+            { text: "用手指使劲去抠喉咙", icon: "👆", correct: false }
+        ],
+        correctResponse: "非常正确！被鱼刺卡住后，不要吞饭团、喝醋或用手抠！这些方法可能让鱼刺扎得更深。正确的做法是停止进食，尽快去医院让医生用专业工具取出。",
+        wrongResponse: "这样做很危险哦！吞饭团可能把鱼刺推得更深，喝醋并不能软化鱼刺，用手抠可能划伤喉咙。正确做法是停止进食，马上告诉大人，去医院让医生处理！"
+    },
+    {
+        title: "场景三：放学路上遇到陌生人搭讪",
+        emoji: "🚶",
+        description: "放学后你自己走路回家，一个不认识的叔叔走过来，说你的爸爸让他来接你……",
+        dialog: [
+            { role: 'ai', text: '🤖 小急救助手：遇到陌生人说认识你爸爸妈妈，要接你走，你该怎么办？' }
+        ],
+        choices: [
+            { text: "跟他走，他说认识爸爸应该没问题", icon: "🚶", correct: false },
+            { text: "不上他的车，马上跑向人多的地方或附近商店求助", icon: "🏃‍♂️", correct: true },
+            { text: "告诉他家庭住址和电话号码", icon: "🏠", correct: false },
+            { text: "不理他，但也不跑，继续自己走", icon: "🤔", correct: false }
+        ],
+        correctResponse: "太聪明了！遇到陌生人搭讪，绝对不能跟他走！也不要告诉他个人信息。正确做法是：①拒绝并快速离开 ②跑向人多的地方 ③告诉商店老板或打电话给爸爸妈妈。",
+        wrongResponse: "这样做很危险！陌生人可能说谎骗你。记住安全守则：不跟陌生人走、不吃陌生人的东西、不告诉陌生人家庭信息。遇到危险要大声呼救，跑向人多的地方！"
+    },
+    {
+        title: "场景四：发现家里着火了",
+        emoji: "🔥",
+        description: "你一个人在家写作业，突然闻到烟味，发现厨房着火了，火势还不小……",
+        dialog: [
+            { role: 'ai', text: '🤖 小急救助手：发现家里着火了！这很紧急，你该怎么办？' }
+        ],
+        choices: [
+            { text: "打开窗户通风，然后自己去灭火", icon: "🪟", correct: false },
+            { text: "赶紧收拾书包和贵重物品再走", icon: "🎒", correct: false },
+            { text: "低姿态捂住口鼻，迅速离开房子，到安全地方拨打119", icon: "🚒", correct: true },
+            { text: "躲进衣柜里等消防员来", icon: "🚪", correct: false }
+        ],
+        correctResponse: "非常正确！发现火灾要：①用湿毛巾捂住口鼻 ②弯腰低姿态沿墙壁逃生 ③不要坐电梯，走楼梯 ④到安全地方拨打119。生命第一，不要贪恋财物！",
+        wrongResponse: "这样做很危险！火灾时最重要的是迅速逃生：①用湿毛巾捂住口鼻 ②弯腰低姿态 ③不坐电梯 ④到安全地方打119。千万不要回去拿东西或躲进密闭空间！"
+    }
+];
+
+function initSimulation() {
+    simInitialized = true;
+    simCurrent = 0;
+    simScore = 0;
+    showSimScenario();
+}
+
+function showSimScenario() {
+    if (simCurrent >= simData.length) {
+        showSimComplete();
+        return;
+    }
+
+    const sim = simData[simCurrent];
+    simAnswered = false;
+    const container = document.getElementById('sim-scenario');
+
+    container.innerHTML = `
+        <div class="sim-scene-display">
+            <span class="sim-scene-emoji">${sim.emoji}</span>
+            <div class="sim-scene-text"><b>${sim.title}</b><br>${sim.description}</div>
+        </div>
+        <div class="sim-dialog">
+            <div class="sim-dialog-title">💬 对话</div>
+            <div class="sim-dialog-messages" id="sim-messages">
+                ${sim.dialog.map(d => `
+                    <div class="sim-message ${d.role}">${d.text}</div>
+                `).join('')}
+            </div>
+        </div>
+        <div class="sim-choices" id="sim-choices">
+            ${sim.choices.map((c, i) => `
+                <button class="sim-choice" onclick="answerSim(${i})">
+                    <span class="choice-icon">${c.icon}</span>
+                    <span>${c.text}</span>
+                </button>
+            `).join('')}
+        </div>
+        <div class="sim-result" id="sim-result"></div>
+    `;
+}
+
+function answerSim(selected) {
+    if (simAnswered) return;
+    simAnswered = true;
+
+    const sim = simData[simCurrent];
+    const choice = sim.choices[selected];
+    const choices = document.querySelectorAll('.sim-choice');
+    const messages = document.getElementById('sim-messages');
+    const result = document.getElementById('sim-result');
+
+    // 添加用户选择到对话
+    messages.innerHTML += `<div class="sim-message user">🧒 我选择：${choice.text}</div>`;
+
+    // 标记正确/错误
+    choices.forEach((c, i) => {
+        if (sim.choices[i].correct) c.classList.add('correct-choice');
+        if (i === selected && !choice.correct) c.classList.add('wrong-choice');
+        c.style.pointerEvents = 'none';
+    });
+
+    // 显示结果
+    if (choice.correct) {
+        simScore++;
+        result.className = 'sim-result show';
+        result.innerHTML = `
+            <div class="sim-result-emoji">🎉</div>
+            <div class="sim-result-text">${sim.correctResponse}</div>
+            <button class="btn btn-green" onclick="nextSim()" style="margin-top:15px;">下一个场景 ➡️</button>
+        `;
+    } else {
+        result.className = 'sim-result show';
+        result.innerHTML = `
+            <div class="sim-result-emoji">😅</div>
+            <div class="sim-result-text">${sim.wrongResponse}</div>
+            <button class="btn btn-orange" onclick="nextSim()" style="margin-top:15px;">继续学习 ➡️</button>
+        `;
+    }
+
+    // 滚动到底部
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function nextSim() {
+    simCurrent++;
+    showSimScenario();
+}
+
+function showSimComplete() {
+    const container = document.getElementById('sim-scenario');
+    const total = simData.length;
+
+    if (simScore === total) {
+        unlockBadge('badge-sim');
+    }
+
+    container.innerHTML = `
+        <div class="sim-complete">
+            <div class="sim-complete-emoji">🏆</div>
+            <h3>场景模拟完成！</h3>
+            <p>你答对了 ${simScore} / ${total} 个场景！${simScore === total ? '太厉害了，全部正确！你已经具备了基本的急救意识！' : '继续学习急救知识，下次一定能全部答对！'}</p>
+            <div style="margin-top:20px;">
+                <button class="btn btn-purple" onclick="initSimulation()">🔄 重新模拟</button>
+                <button class="btn btn-pink" onclick="showSection('knowledge')" style="margin-left:10px;">📚 复习知识</button>
+            </div>
+        </div>
+    `;
+}
+
+// ====== 成就系统 ======
+let unlockedBadges = new Set();
+
+function unlockBadge(id) {
+    if (unlockedBadges.has(id)) return;
+    unlockedBadges.add(id);
+
+    const badge = document.getElementById(id);
+    if (badge) {
+        badge.classList.remove('locked');
+        badge.style.animation = 'correctPulse 0.5s ease 3';
+    }
+
+    // 检查是否集齐所有徽章
+    if (unlockedBadges.size >= 4) {
+        setTimeout(() => unlockBadge('badge-hero'), 500);
+    }
+}
+
+function updateAchievements() {
+    // 初始化锁定状态
+    const badgeIds = ['badge-learn', 'badge-quiz80', 'badge-quiz100', 'badge-sim', 'badge-hero'];
+    badgeIds.forEach(id => {
+        const badge = document.getElementById(id);
+        if (badge && !unlockedBadges.has(id)) {
+            badge.classList.add('locked');
+        }
+    });
+}
+
+// ====== 初始化 ======
+document.addEventListener('DOMContentLoaded', function() {
+    // 初始化成就锁定
+    const badgeIds = ['badge-learn', 'badge-quiz80', 'badge-quiz100', 'badge-sim', 'badge-hero'];
+    badgeIds.forEach(id => {
+        const badge = document.getElementById(id);
+        if (badge) badge.classList.add('locked');
+    });
+
+    // 自动标记第一个知识为已学习
+    learnedTopics.add(0);
+});
+</script>
+
+</body>
+</html>
